@@ -12,7 +12,7 @@ import zipfile
 from torchvision import transforms, datasets
 from torch.utils.data import DataLoader, random_split
 
-app = FastAPI
+app = FastAPI()
 
 class Imaged(nn.Module):
   def __init__(self):
@@ -65,7 +65,7 @@ async def predict(file: UploadFile = File(...)):
 
         with torch.no_grad():
             y_pred = model(img_t)
-            pred = y_pred.argmax(y_pred).item()
+            pred = y_pred.argmax(dim=1).item()
         return {
             'A':  classes[pred]
         }
@@ -75,6 +75,6 @@ async def predict(file: UploadFile = File(...)):
 
 
 if __name__ == '__main__':
-    uvicorn.run(app, host='127.0.0.1', port=8000)
+    uvicorn.run(app, host='127.0.0.1', port=8001)
 
 
